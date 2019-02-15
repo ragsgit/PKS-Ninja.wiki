@@ -11,8 +11,6 @@ uaac token client get admin -s <token from OpsMan->PKS Tile->Credentials->Pks Ua
 2) PKS health
 
 From opsman vm, 
-
 setup bosh target/director url
-
 bosh instances --ps
 
