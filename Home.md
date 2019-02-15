@@ -2,5 +2,7 @@ Welcome to the PKS-Ninja wiki!
 
 Some helper/troubleshooting notes.
 
-1) PKS login doesn't work. Says credentials rejected, please try again.
+1) PKS login doesn't work. Says credentials were rejected, please try again.
 Use UAAC to check the user and password.
+on the OpsMan VM (ssh login ubuntu, VMware1!),
+uaac target https://pks.corp.local:8443 --skip-ssl-validation
