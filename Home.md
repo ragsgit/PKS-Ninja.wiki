@@ -9,7 +9,10 @@ uaac target https://pks.corp.local:8443 --skip-ssl-validation
 uaac token client get admin -s <token from OpsMan->PKS Tile->Credentials->Pks Uaa Management Admin Client>
 
 2) PKS health
+
 From opsman vm, 
+
 setup bosh target/director url
+
 bosh instances --ps
 
