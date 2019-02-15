@@ -1,4 +1,5 @@
-# Cookbook style recipes for PKS related topics.
+# Cookbook style recipes for PKS related topics. 
+Single page to make search and fine easier.
 
 ## # PKS Operations
 
@@ -25,4 +26,16 @@ uaac token client get admin -s <token from OpsMan->PKS Tile->Credentials->Pks Ua
 From opsman vm, 
 setup bosh target/director url
 bosh instances --ps
+
+## 3) BOSH access and commands
+Access Bosh from opsman, 
+credentials in OpsMan UI
+setup Bosh director env and ca cert location (in .profile)
+do Bosh login
+alias the env
+
+bosh alias-env my-bosh 
+bosh alias-env my-bosh -e 172.31.0.2 --ca-cert /var/tempest/workspaces/default/root_ca_certificate
+
+bosh tasks --recent
 
