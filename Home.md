@@ -8,6 +8,7 @@ pks create-cluster my-cluster --external-hostname my-cluster.corp.local --plan s
 
 ks get-credentials my-cluster
 kubectl create ns planespotter
+
 kubectl config set-context my-cluster --namespace planespotter
 
 ## # Some helper/troubleshooting notes.
