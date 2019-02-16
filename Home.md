@@ -50,7 +50,9 @@ bosh instances --ps
 bosh tasks --recent
 ```
 
-## Focus on PKS related BOSH tasks/objects, get PKS deployment id into an env variable:  
+## Focus on PKS related BOSH tasks/objects:
+
+get PKS deployment id into an env variable, and then execute commands for that id.
 
 ```console
 PKS=$(bosh -e my-bosh deployments | grep ^pivotal | awk '{print ;}')
@@ -62,7 +64,7 @@ bosh -d $PKS task <ID>
 bosh -d $PKS task <ID> --debug
 ```
 
-## Focus on a specific PKS cluster  
+## Focus on a specific PKS cluster:  
 
 ```
 CLUSTER=$(bosh deployments | grep ^service-instance | awk '{print ;}')
