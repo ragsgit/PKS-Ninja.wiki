@@ -47,4 +47,12 @@ bosh -e my-bosh deployments
 bosh instances --ps  
 bosh tasks --recent  
 
-
+to focus on PKS related BOSH tasks/objects, get PKS deployment id into an env variable:  
+PKS=$(bosh -e my-bosh deployments | grep ^pivotal | awk '{print $1;}')  
+then use that in the bosh commands as:
+bosh -d $PKS vms  
+bosh -d $PKS instances  
+bosh -d $PKS tasks  
+bosh -d $PKS tasks -ar  
+bosh -d $PKS task <ID>  
+bosh -d $PKS task <ID> --debug  
