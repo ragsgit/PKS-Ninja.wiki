@@ -33,26 +33,39 @@ To run BOSH CLI get, BOSH Director VM IP, credentials in OpsMan UI
 Access Bosh from OpsMan ->BOSH Tile->Status get VM IP (e.g 172.31.0.2)  
 Credentials->Director Credentials copy password
   
-setup Bosh director env and ca cert location (in .profile as ENV variables, or in command line)
+setup Bosh director env and ca cert location (in .profile as ENV variables, or in command line)  
+`export BOSH_ENVIRONMENT=my-bos`h  
 
-export BOSH_ENVIRONMENT=my-bosh  
 
-bosh alias-env my-bosh -e 172.31.0.2 --ca-cert /var/tempest/workspaces/default/root_ca_certificate 
+`bosh alias-env my-bosh -e 172.31.0.2 --ca-cert /var/tempest/workspaces/default/root_ca_certificate`
+
 
 bosh -e my-bosh login  
 Use director and password from above (ydz1jJqLdvwHDtXrBQUqYjStCEv_xMKQ)  
 
 //Check deployments  
-bosh -e my-bosh deployments  
-bosh instances --ps  
-bosh tasks --recent  
+`bosh -e my-bosh deployments  `
+`bosh instances --ps  `
+`bosh tasks --recent  `
 
-to focus on PKS related BOSH tasks/objects, get PKS deployment id into an env variable:  
-PKS=$(bosh -e my-bosh deployments | grep ^pivotal | awk '{print $1;}')  
-then use that in the bosh commands as:
-bosh -d $PKS vms  
-bosh -d $PKS instances  
-bosh -d $PKS tasks  
-bosh -d $PKS tasks -ar  
-bosh -d $PKS task <ID>  
-bosh -d $PKS task <ID> --debug  
+## Focus on PKS related BOSH tasks/objects, get PKS deployment id into an env variable:  
+
+`PKS=$(bosh -e my-bosh deployments | grep ^pivotal | awk '{print ;}')  `
+`bosh -d $PKS vms  `
+`bosh -d $PKS instances  `
+`bosh -d $PKS tasks  `
+`bosh -d $PKS tasks -ar  `
+`bosh -d $PKS task <ID>  `
+`bosh -d $PKS task <ID> --debug ` 
+
+## Focus on a specific PKS cluster
+
+`CLUSTER=$(bosh deployments | grep ^service-instance | awk '{print ;}')  `
+`bosh -d $CLUSTER vms --vitals`
+`bosh -d $CLUSTER tasks --recent=9`
+`bosh -d $CLUSTER task 91 --debug`
+`bosh -d $CLUSTER ssh master/0`
+`bosh -d $CLUSTER ssh worker/0`
+`bosh -d $CLUSTER logs`
+`bosh -d $CLUSTER cloud-check`
+`bosh –d $CLUSTER releases`
