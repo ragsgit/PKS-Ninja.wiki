@@ -42,7 +42,9 @@ bosh alias-env my-bosh -e 172.31.0.2 --ca-cert /var/tempest/workspaces/default/r
 bosh -e my-bosh login  
 Use director and password from above (ydz1jJqLdvwHDtXrBQUqYjStCEv_xMKQ)  
 
-//Check deployments
-bosh -e my-bosh deployments
+//Check deployments  
+bosh -e my-bosh deployments  
+bosh instances --ps  
 bosh tasks --recent  
+
 
