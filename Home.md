@@ -50,17 +50,17 @@ Use director and password from above (ydz1jJqLdvwHDtXrBQUqYjStCEv_xMKQ)
 
 ## Focus on PKS related BOSH tasks/objects, get PKS deployment id into an env variable:  
 
-`PKS=$(bosh -e my-bosh deployments | grep ^pivotal | awk '{print ;}')  `
-`bosh -d $PKS vms  `
-`bosh -d $PKS instances  `
+`PKS=$(bosh -e my-bosh deployments | grep ^pivotal | awk '{print ;}')`  
+`bosh -d $PKS vms`  
+`bosh -d $PKS instances`  
 `bosh -d $PKS tasks  `
 `bosh -d $PKS tasks -ar  `
 `bosh -d $PKS task <ID>  `
 `bosh -d $PKS task <ID> --debug ` 
 
-## Focus on a specific PKS cluster
+## Focus on a specific PKS cluster  
 
-`CLUSTER=$(bosh deployments | grep ^service-instance | awk '{print ;}')  `
+`CLUSTER=$(bosh deployments | grep ^service-instance | awk '{print ;}')`  
 `bosh -d $CLUSTER vms --vitals`  
 `bosh -d $CLUSTER tasks --recent=9`  
 `bosh -d $CLUSTER task 91 --debug`  
