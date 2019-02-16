@@ -35,10 +35,14 @@ Credentials->Director Credentials copy password
   
 setup Bosh director env and ca cert location (in .profile as ENV variables, or in command line)
 
+export BOSH_ENVIRONMENT=my-bosh  
+
 bosh alias-env my-bosh -e 172.31.0.2 --ca-cert /var/tempest/workspaces/default/root_ca_certificate 
 
 bosh -e my-bosh login  
-Use director and password from above (IoiF1plwAA6Yjs2Du6OIXtQ3UsFn-w4A)  
+Use director and password from above (ydz1jJqLdvwHDtXrBQUqYjStCEv_xMKQ)  
 
+//Check deployments
+bosh -e my-bosh deployments
 bosh tasks --recent  
 
