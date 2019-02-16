@@ -44,9 +44,9 @@ bosh -e my-bosh login
 Use director and password from above (ydz1jJqLdvwHDtXrBQUqYjStCEv_xMKQ)  
 
 //Check deployments  
-`bosh -e my-bosh deployments  `
-`bosh instances --ps  `
-`bosh tasks --recent  `
+```bosh -e my-bosh deployments
+bosh instances --ps
+bosh tasks --recent```
 
 ## Focus on PKS related BOSH tasks/objects, get PKS deployment id into an env variable:  
 
