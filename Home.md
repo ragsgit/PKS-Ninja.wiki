@@ -26,15 +26,19 @@ From opsman vm,
 setup bosh target/director url  
 bosh instances --ps  
 
-## 3) BOSH access and commands
-Access Bosh from opsman,  
-credentials in OpsMan UI  
-setup Bosh director env and ca cert location (in .profile)  
-do Bosh login  
-alias the env  
+## 3) BOSH access and commands  
+Detail lab: https://github.com/ragsgit/PKS-Ninja/tree/master/LabGuides/PksControlPlaneBosh-CP3546  
 
-bosh alias-env my-bosh  
-bosh alias-env my-bosh -e 172.31.0.2 --ca-cert /var/tempest/workspaces/default/root_ca_certificate  
+To run BOSH CLI get, BOSH Director VM IP, credentials in OpsMan UI  
+Access Bosh from OpsMan ->BOSH Tile->Status get VM IP (e.g 172.31.0.2)  
+Credentials->Director Credentials copy password
+  
+setup Bosh director env and ca cert location (in .profile as ENV variables, or in command line)
+
+bosh alias-env my-bosh -e 172.31.0.2 --ca-cert /var/tempest/workspaces/default/root_ca_certificate 
+
+bosh -e my-bosh login  
+Use director and password from above (IoiF1plwAA6Yjs2Du6OIXtQ3UsFn-w4A)  
 
 bosh tasks --recent  
 
