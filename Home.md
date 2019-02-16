@@ -44,23 +44,28 @@ bosh -e my-bosh login
 Use director and password from above (ydz1jJqLdvwHDtXrBQUqYjStCEv_xMKQ)  
 
 //Check deployments  
-```bosh -e my-bosh deployments
+```shell
+bosh -e my-bosh deployments
 bosh instances --ps
-bosh tasks --recent```
+bosh tasks --recent
+```
 
 ## Focus on PKS related BOSH tasks/objects, get PKS deployment id into an env variable:  
 
-```PKS=$(bosh -e my-bosh deployments | grep ^pivotal | awk '{print ;}')
+```console
+PKS=$(bosh -e my-bosh deployments | grep ^pivotal | awk '{print ;}')
 bosh -d $PKS v  ms
 bosh -d $PKS instances
 bosh -d $PKS tasks
 bosh -d $PKS tasks -ar
 bosh -d $PKS task <ID>
-bosh -d $PKS task <ID> --debug ```
+bosh -d $PKS task <ID> --debug
+```
 
 ## Focus on a specific PKS cluster  
 
-```CLUSTER=$(bosh deployments | grep ^service-instance | awk '{print ;}')
+```
+CLUSTER=$(bosh deployments | grep ^service-instance | awk '{print ;}')
 bosh -d $CLUSTER vms --vitals
 bosh -d $CLUSTER tasks --recent=9
 bosh -d $CLUSTER task 91 --debug 
@@ -68,4 +73,5 @@ bosh -d $CLUSTER ssh master/0
 bosh -d $CLUSTER ssh worker/0 
 bosh -d $CLUSTER logs`  
 bosh -d $CLUSTER cloud-check 
-bosh –d $CLUSTER releases```
+bosh –d $CLUSTER releases
+```
