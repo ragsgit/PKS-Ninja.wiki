@@ -34,11 +34,12 @@ Access Bosh from OpsMan ->BOSH Tile->Status get VM IP (e.g 172.31.0.2)
 Credentials->Director Credentials copy password
   
 setup Bosh director env and ca cert location (in .profile as ENV variables, or in command line)  
-`export BOSH_ENVIRONMENT=my-bos`h  
+
 
 
 `bosh alias-env my-bosh -e 172.31.0.2 --ca-cert /var/tempest/workspaces/default/root_ca_certificate`
 
+`export BOSH_ENVIRONMENT=my-bosh`  
 
 bosh -e my-bosh login  
 Use director and password from above (ydz1jJqLdvwHDtXrBQUqYjStCEv_xMKQ)  
