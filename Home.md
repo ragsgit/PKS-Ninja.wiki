@@ -85,7 +85,7 @@ bosh –d $CLUSTER releases
 ## X) Miscellaneous  
 
 OpsMan VM: Increase or disable ssh session timeout  
-edit /etc/ssh/sshd_config
+edit /etc/ssh/sshd_config  
 change ClientAliveInterval to 0 or some high value  
 restart the ssh service 
 
