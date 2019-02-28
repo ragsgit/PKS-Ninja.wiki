@@ -23,6 +23,10 @@ uaac token client get admin -s <token from OpsMan->PKS Tile->Credentials->Pks Ua
 ## 2) PKS health
 
 From opsman vm,  
+opsman VM login ubuntu, VMware1!
+vm: opsman.corp.local (Also get from OpsMan Web UI as BOSH VM)
+BOSH client (CLI) is on opsman VM and not on cli-vm
+
 setup bosh target/director url  
 bosh instances --ps  
 
