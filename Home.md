@@ -90,3 +90,10 @@ change ClientAliveInterval to 0 or some high value
 restart the ssh service 
 
 `sudo service ssh restart`  
+-------------------------------
+In order for 'kubectl config use-context <cluster name>" to work, alias of its Master node has to be manually added to the /etc/hosts file like:
+127.0.0.1       localhost
+10.40.14.34     my-cluster.corp.local my-cluster
+127.0.1.1       cli-vm.corp.local cli-vm
+192.168.100.100 cli-vm.corp.local cli-vm
+....
