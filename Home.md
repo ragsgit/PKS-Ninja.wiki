@@ -103,4 +103,7 @@ restart the ssh service
 From cli-vm ssh to opsman  (IP is opsman web ui, BOSH Tile/Status)  
 In OpsMan VM, setup BOSH env, and do BOSH login to run BOSH commands  
 To get bosh prompt, do ssh vcap@opsman_vm_ip (172.31.0.2)  
+```
+ssh vcap@172.31.0.2  
+```
 vcap password is in Bosh tile->Credentials-> VM credentials  
